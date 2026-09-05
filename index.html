@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#101518"/><title>Samand | 3D Showroom</title></head>
+<body>
+  <main id="app">
+    <div id="viewport" aria-label="Samand 3D model"></div>
+    <header><a class="brand" href="./" aria-label="Samand showroom">S<span>.</span></a><div class="edition">Interactive showroom <span> / </span> 01</div></header>
+    <section class="title"><p class="eyebrow">IRAN KHODRO · DIGITAL SHOWROOM</p><h1>Samand<span>3D SHOWROOM</span></h1><p class="subtitle">A fresh perspective. From every angle.</p></section>
+    <div id="loading" role="status"><span class="spinner"></span><p id="load-text">Preparing model…</p></div>
+    <details class="options" open>
+      <summary>Display settings <span>⌄</span></summary>
+      <fieldset id="options-controls" disabled>
+        <label class="option-label">Body color <output id="paint-name">Original</output></label>
+        <div class="swatches" role="group" aria-label="Body color">
+          <button class="swatch" data-paint="original" data-label="Original" style="--swatch:#bcbcbc" aria-label="Original color" aria-pressed="true"></button>
+          <button class="swatch" data-paint="#f4f4ef" data-label="White" style="--swatch:#f4f4ef" aria-label="White" aria-pressed="false"></button>
+          <button class="swatch" data-paint="#181c22" data-label="Black" style="--swatch:#181c22" aria-label="Black" aria-pressed="false"></button>
+          <button class="swatch" data-paint="#244f88" data-label="Blue" style="--swatch:#244f88" aria-label="Blue" aria-pressed="false"></button>
+          <button class="swatch" data-paint="#941f2b" data-label="Red" style="--swatch:#941f2b" aria-label="Red" aria-pressed="false"></button>
+        </div>
+        <label class="option-label" for="camera-view">Camera view</label>
+        <select id="camera-view"><option value="default">Three-quarter</option><option value="front">Front</option><option value="rear">Rear</option><option value="side">Side</option><option value="top">Top</option></select>
+        <div class="option-grid">
+          <button id="lights" disabled aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 5c-4 0-7 3-7 7s3 7 7 7V5ZM18 6h4M18 10h4M18 14h4M18 18h4"/></svg><span>Turn lights on</span></button>
+          <button id="night" aria-pressed="false">Night mode</button>
+          <button id="rotate" aria-pressed="false">Orbit camera</button>
+          <button id="wireframe" aria-pressed="false">Wireframe</button>
+          <button id="capture">Save image</button>
+          <button id="reset" disabled title="Reset camera view">Reset view ↺</button>
+          <button id="wheels" disabled aria-pressed="false" style="grid-column:1 / -1">Spin wheels</button>
+        </div>
+        <div class="light-info"><span id="indicator"></span><span>Lights: <small id="light-state" aria-live="polite">Off</small></span></div>
+        <div class="zoom-controls"><span>Zoom</span><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div>
+        <p id="option-status" role="status" aria-live="polite"></p>
+      </fieldset>
+    </details>
+    <footer><span><i></i> Drag to orbit <b>·</b> Scroll to zoom</span><span class="model-label">SAMAND <span>/</span> 3D EXPERIENCE</span></footer>
+  </main><script type="module" src="/src/main.js"></script>
+</body>
+</html>
