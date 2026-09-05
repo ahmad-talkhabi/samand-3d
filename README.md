@@ -22,3 +22,9 @@ Features:
 - Simple ground markings that scroll in sync with the wheels
 
 The settings panel starts collapsed on mobile. The GLB does not include door or hood opening animations.
+
+## Model textures
+
+The viewer loads the supplied files in `textures/` for tire tread, glass color/opacity, glass normals, roughness, metalness, and the inner and outer rear light lenses. Existing GLB UV channels and texture transforms are preserved. Rear light textures also mask the emissive lighting.
+
+The ground AO image is not applied: the scene already casts a dynamic ground shadow, and the moving ground markings should remain independent of it. If an external texture fails to load, the viewer keeps that material's original GLB texture and displays a notice.

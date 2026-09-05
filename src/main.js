@@ -5,6 +5,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import modelUrl from '../Samand.glb?url';
 import './style.css';
 import { createWheelMotion } from './wheels.js';
+import { applyModelTextures } from './model-textures.js';
 
 const viewport = document.querySelector('#viewport');
 const button = document.querySelector('#lights');
@@ -171,7 +172,12 @@ try {
     }, 'image/png');
   });
 
-  new GLTFLoader().load(modelUrl, ({ scene: car }) => {
+  new GLTFLoader().load(modelUrl, async ({ scene: car }) => {
+    document.querySelector('#load-text').textContent = 'Applying textures…';
+    const missingTextures = await applyModelTextures(car, renderer.capabilities.getMaxAnisotropy());
+    if (missingTextures.length) {
+      document.querySelector('#option-status').textContent = 'Some textures could not load. Original materials are being used.';
+    }
     // This GLB uses Y-up with the front facing -Z. Normalize to a 4.5 m car.
     const bounds = new THREE.Box3().setFromObject(car);
     const size = bounds.getSize(new THREE.Vector3());
